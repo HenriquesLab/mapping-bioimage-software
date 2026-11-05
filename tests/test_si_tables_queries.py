@@ -68,7 +68,7 @@ def test_registry_table_uses_current_aggregate_total():
     assert "| Image-Pro | commercial package |" in body
     assert "| NIH Image | open platform |" in body
     if si.SI.is_file():  # caveats sit in the note under the table
-        assert "post-2000 “NIH Image” matches refer to ImageJ" in si.SI.read_text()
+        assert 'post-2000 "NIH Image" matches refer to ImageJ' in si.SI.read_text()
     assert "| Adobe Photoshop | image-editing software |" in body
     assert "| neither |" in next(line for line in rows if line.startswith("| NIH Image |"))
     assert "| neither |" in next(line for line in rows if line.startswith("| Adobe Photoshop |"))

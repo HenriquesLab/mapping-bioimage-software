@@ -497,6 +497,8 @@ TABLES = {"registry": registry, "methods_micro": methods_micro, "literature": li
           "validation": validation, "reporting": reporting, "audit_area": audit_area, "mesh": mesh,
           "wildcard": wildcard, "queryerrors": queryerrors, "citations": citations,
           "preprints": preprints, "drake": drake}
+# Kept in data/processed/ and the notebooks; the SI no longer prints them.
+REPO_ONLY = {"adoption", "methods_section"}
 
 
 def write_standalone() -> None:

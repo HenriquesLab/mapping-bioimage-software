@@ -7,7 +7,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import pytest
 
-from census.tables.make_si_tables import TABLES
+from census.tables.make_si_tables import REPO_ONLY, TABLES
 
 ROOT = Path(__file__).resolve().parents[1]
 FIGURES = [
@@ -35,7 +35,7 @@ def test_every_publication_output_has_a_mapped_walkthrough():
                        for p in (manuscript / 'FIGURES').glob(pattern))
         si = manuscript / '02_SUPPLEMENTARY_INFO.md'
         table_names = set(re.findall(r'<!-- TABLE:(\w+) START -->', si.read_text()))
-        assert table_names == set(TABLES)
+        assert table_names == set(TABLES) - REPO_ONLY
     for target in sorted(figures | set(TABLES)):
         assert target in readme, f'{target}: missing coverage map entry'
         assert target in content, f'{target}: missing notebook coverage'
