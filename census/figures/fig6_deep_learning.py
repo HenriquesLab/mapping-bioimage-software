@@ -82,7 +82,7 @@ def build_figure():
                       fontsize=5.8, color="#555555", ha="left", va="center", zorder=6)
     ax_b.set_yticks(y, [fs.tool_label(names[t]) for t in est["tool_id"]], fontsize=6.6)
     ax_b.set_xlabel("Titles/abstracts matching deep-learning vocabulary (%)", fontsize=6.8)
-    ax_b.set_xlim(-0.5, max(25, float(est["hi"].max()) + 4))
+    ax_b.set_xlim(-1.2, max(25, float(est["hi"].max()) + 4))
     ax_b.spines["left"].set_visible(False)
     ax_b.tick_params(axis="y", length=0)
     ax_b.set_title(f"Even in Cellpose and StarDist papers, few\nabstracts mention deep learning ({YEAR})", loc="left", fontsize=7.6)
