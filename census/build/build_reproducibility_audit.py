@@ -65,7 +65,9 @@ def receipt_dir(year: int) -> Path:
 
 
 # --------------------------------------------------------------------------
-# Patterns (frozen 2026-11-30, before any validation labels were drawn)
+# Patterns. First frozen 2026-11-30 (commit a488b3f) before any labels were drawn;
+# revised 2026-12-01 on the round-1 validation items (used as a development set) and
+# re-frozen before the round-2 validation sample.
 # --------------------------------------------------------------------------
 
 I = re.I
@@ -81,10 +83,13 @@ STATS = re.compile(r'(\bp\s?[<=>≤]|\bt-tests?\b|\bANOVA\b|\bP[- ]values?\b|sig
                    r'false discovery|q[- ]value|\balpha\b|reads?\b|sequenc\w+|\bCt\b|cycle threshold)', I)
 NONIMG = re.compile(r'(\bantibod\w*|\bdilution\b|\bFSC\b|\bSSC\b|\bUMIs?\b|flow cytometr\w*|\bFACS\b|'
                     r'sequenc\w+|\breads?\b|mass spectr\w*|\bLC-MS|\bHCD\b|\bETD\b|\bPCR\b|\bqPCR\b|'
-                    r'centrifug\w*|\brpm\b|\bgenes?\b|transcript\w*|\bpatients?\b|participants?)', I)
+                    r'centrifug\w*|\brpm\b|\bgenes?\b|transcript\w*|\bpatients?\b|participants?|'
+                    r'forward[- ](?:and )?side scatter|chromatograph\w*|Superose|Superdex|non-?adherent|culture medium)', I)
 ANA_STRICT = re.compile(ANA.pattern.replace('threshold\\w*|', ''), I)
 GENERIC = re.compile(r'\b(such as|e\.g\.|for example|for instance|resources? like)\b', I)
 REQUEST = re.compile(r'\b(?:up)?on (?:reasonable )?request\b|\bfrom the (?:corresponding|lead) author', I)
+# model-evaluation metrics, not analysis parameters or thresholds
+METRIC = re.compile(r'\bmAP\b|\bIoU\b|intersection over union|average precision|\bF1\b', I)
 
 # raw image data
 IMG_DATA = re.compile(
@@ -175,18 +180,33 @@ def _raw_images(s: str) -> bool:
     return bool((REPO_IMG.search(s) and IMG_DATA.search(s)) or (IMG_DATA.search(s) and REPO_GEN.search(s)))
 
 
+# "Sigma" the reagent company, not a sigma parameter
+_PARAM = re.compile(ba._PARAM.pattern.replace('sigma', 'sigma(?!\\s*[,)]|\\s*\\b(?:aldrich|catalog|co)\\b)'), ba._PARAM.flags)
+# parameter word followed by a bound, and 'default ... parameters' with filler words
+_PARAM_EXTRA = re.compile(r'(?i)\b((?<!pixel )(?<!voxel )size|area|diameter|radius|length|intensity)\b[^.;]{0,30}?'
+                          r'\b(?:of|smaller than|larger than|greater than|less than|above|below|at least|at most|up to|>)\s*[\d.]+'
+                          r'|\b(?:at least|at most|minimum of|maximum of)\s*[\d.]+\s*(?:pixels?|voxels?)\b'
+                          r'|\b(?:set|fixed)\s+(?:to|as)\s*[\d.]+'
+                          r'|\bhyperparameter\w*\b[^.;]{0,80}?\(\s*[\d.]+'
+                          r'|\blearning rate\b[^.;]{0,30}?[\d.]+')
+_DEFAULTS = re.compile(r'(?i)\bdefault [a-z ]{0,25}?\b(?:parameters|settings|values|options)\b')
+_WEXCL = re.compile(r'\bwe (?:excluded|discarded|removed|filtered out)\b', I)
+
+
 def _threshold(s: str) -> bool:
-    if NONIMG.search(s):
+    if NONIMG.search(s) or METRIC.search(s):
         return False
-    if ba._THRESH_METHOD.search(s) or THRESH_NAMED.search(s) or INCL.search(s):
+    if ba._THRESH_METHOD.search(s) or THRESH_NAMED.search(s):
+        return True
+    if INCL.search(s) and (IMGCTX.search(s) or ANA_STRICT.search(s) or _WEXCL.search(s)):
         return True
     return bool(THRESH_VAL.search(s) and (IMGCTX.search(s) or ANA_STRICT.search(s)) and not STATS.search(s))
 
 
 def _parameters(s: str) -> bool:
-    if STATS.search(s) or NONIMG.search(s) or not (IMGCTX.search(s) or ANA_STRICT.search(s)):
+    if STATS.search(s) or METRIC.search(s) or NONIMG.search(s) or not (IMGCTX.search(s) or ANA_STRICT.search(s)):
         return False
-    return bool(ba._PARAM.search(s) or ba._DEFAULTS.search(s))
+    return bool(_PARAM.search(s) or _PARAM_EXTRA.search(s) or _DEFAULTS.search(s))
 
 
 def _preprocessing(s: str) -> bool:

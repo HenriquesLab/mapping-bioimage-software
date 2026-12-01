@@ -48,10 +48,14 @@ DEFINITIONS = {
                   '"Available on request" and mentions of other people\'s datasets do not count.',
     'threshold_inclusion': 'The Methods give how images or objects were thresholded (a named method such as '
                            'Otsu, or a threshold value for an image-analysis step) or a rule for including or '
-                           'excluding image objects, cells, fields or images from the analysis.',
+                           'excluding image objects, cells, fields or images from the analysis. Rules about the '
+                           'analysis count whichever software performs it; cell-culture, staining or animal-procedure '
+                           'steps do not count, and neither do model-evaluation metrics (mAP, IoU, F1).',
     'parameters': 'The Methods give at least one image-analysis parameter with its value (for example a '
                   'diameter, sigma, radius, size range or probability threshold), or state that default '
-                  'settings were used.',
+                  'settings were used. Count parameters of any software used in the analysis, not only '
+                  '{tool}. Image-acquisition settings (magnification, pixel size, laser power, exposure) do '
+                  'not count; training settings of a model used in the analysis do count.',
     'preprocessing': 'The Methods name at least one pre- or post-processing step applied to the images '
                      '(for example background subtraction, filtering, deconvolution, registration, drift '
                      'correction, projection, normalisation, stitching or morphological operations).',
@@ -90,31 +94,40 @@ def _texts(pmcid: str) -> tuple[str, str]:
     return '\n'.join(methods)[:MAX_METHODS], '\n'.join(avail)[:6000]
 
 
-def sample(years: list[int] | None = None) -> None:
+ROUND2_PER_STRATUM = {2025: 7, 2020: 2, 2015: 4}
+
+
+def sample(years: list[int] | None = None, round2: bool = False) -> None:
     """Each year-package stratum has its own seed, so strata drawn later (2015, 2020)
-    leave earlier draws unchanged. Items append to ITEMS; existing strata are kept."""
+    leave earlier draws unchanged. Items append to ITEMS; existing strata are kept.
+    round2 draws a fresh development-free validation sample with a new seed and per-
+    stratum counts, excluding every pmcid already sampled in that stratum."""
     papers = pd.read_csv(ra.OUT / 'reproducibility_audit_papers.csv')
     ok = papers[papers.analysed]
     if years:
         ok = ok[ok.year.isin(years)]
     old = [json.loads(x) for x in open(ITEMS)] if ITEMS.exists() else []
     done = {(it['year'], it['tool_id']) for it in old}
+    used = {(it['year'], it['tool_id'], it['pmcid']) for it in old}
+    seed, per = (SEED + '-r2', ROUND2_PER_STRATUM) if round2 else (SEED, PER_STRATUM)
     items = list(old)
+    drawn = 0
     for (year, tool), g in ok.groupby(['year', 'tool_id']):
         if (int(year), tool) in done:
             continue
-        rng = random.Random(f'{SEED}-{int(year)}-{tool}')
-        k = PER_STRATUM.get(int(year), 0)
-        keys = sorted(set(g.pmcid))
+        rng = random.Random(f'{seed}-{int(year)}-{tool}')
+        k = per.get(int(year), 0)
+        keys = sorted(set(g.pmcid) - {p for (y, t, p) in used if (y, t) == (int(year), tool)})
         for pmcid in sorted(rng.sample(keys, min(k, len(keys)))):
             methods, avail = _texts(pmcid)
             items.append(dict(item_id=f'{year}-{tool}-{pmcid}', year=int(year), tool_id=tool,
                               pmcid=pmcid, methods=methods, availability=avail))
+            drawn += 1
     ITEMS.parent.mkdir(parents=True, exist_ok=True)
     with open(ITEMS, 'w') as fh:
         for it in items:
             fh.write(json.dumps(it, ensure_ascii=False) + '\n')
-    print(f'wrote {len(items)} items ({len(items) - len(old)} new) to {ITEMS}')
+    print(f'wrote {len(items)} items ({drawn} new) to {ITEMS}')
 
 
 def _signals_for(tool: str) -> list[str]:
@@ -133,20 +146,23 @@ def prompt(item: dict) -> str:
             + ', '.join(f'"{s}": 0 or 1' for s in sigs) + '}')
 
 
-def batches(years: list[int] | None = None) -> None:
+def batches(years: list[int] | None = None, tag: str | None = None) -> None:
     BATCH.mkdir(parents=True, exist_ok=True)
     items = [json.loads(x) for x in open(ITEMS)]
     if years:
         items = [it for it in items if it['year'] in years]
-    tag = '-'.join(map(str, years)) if years else 'all'
+    tag = tag or ('-'.join(map(str, years)) if years else 'all')
     for i in range(0, len(items), 6):
         (BATCH / f'batch_{tag}_{i // 6 + 1:02d}.txt').write_text(
             '\n\n#####\n\n'.join(prompt(it) for it in items[i:i + 6]))
     print(f'wrote {(len(items) + 5) // 6} batches to {BATCH}')
 
 
-def score() -> None:
-    files = sorted(VAL_DIR.glob('reproducibility_labels_*.csv'))
+def score(labels: list[str] | None = None, out: str | None = None) -> None:
+    """Merge two annotator label files, check agreement against the audit patterns and
+    write reproducibility_audit_validation.csv (or --out)."""
+    files = sorted([VAL_DIR / f'reproducibility_labels_{l}.csv' for l in labels] if labels
+                   else VAL_DIR.glob('reproducibility_labels_*.csv'))
     if len(files) != 2:
         sys.exit(f'need exactly two label files, found {len(files)}')
     names = [f.stem.replace('reproducibility_labels_', '') for f in files]
@@ -173,18 +189,25 @@ def score() -> None:
                          precision_pct=round(100 * tp / (tp + fp), 1) if tp + fp else None,
                          recall_pct=round(100 * tp / (tp + fn), 1) if tp + fn else None,
                          pattern_vs_consensus_agreement_pct=round(100 * (pp == ref).mean(), 1)))
-    out = pd.DataFrame(rows)
-    out.to_csv(OUT, index=False)
-    print(out.to_string(index=False))
+    tbl = pd.DataFrame(rows)
+    tbl.to_csv(ra.OUT / (out or 'reproducibility_audit_validation.csv'), index=False)
+    print(tbl.to_string(index=False))
 
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('command', choices=['sample', 'batches', 'score'])
     ap.add_argument('--years', default='')
+    ap.add_argument('--round2', action='store_true')
+    ap.add_argument('--tag', default=None)
+    ap.add_argument('--labels', default='')
+    ap.add_argument('--out', default='')
     a = ap.parse_args()
     yrs = [int(y) for y in a.years.split(',') if y] or None
     if a.command == 'score':
-        score()
+        score([l for l in a.labels.split(',') if l] or None,
+              a.out or None)
+    elif a.command == 'sample':
+        sample(yrs, round2=a.round2)
     else:
-        {'sample': sample, 'batches': batches}[a.command](yrs)
+        batches(yrs, tag=a.tag)
