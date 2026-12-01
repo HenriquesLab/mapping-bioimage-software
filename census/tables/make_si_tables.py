@@ -159,7 +159,7 @@ def reporting() -> str:
              "Version (%)": ci(row, "version"),
              "Named function (%)": ci(row, "function"),
              "Parameter (%)": ci(row, "parameter"),
-             "Version plus function or parameter (%)": ci(row, "complete"),
+             "Version and (function or parameter) (%)": ci(row, "complete"),
              "Name only (%)": _pct(row["name_only_pct"]),
              "Code shared (%)": ci(row, "code")}
             for _, row in r.iterrows()]
