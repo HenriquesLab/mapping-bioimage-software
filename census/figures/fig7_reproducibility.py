@@ -65,9 +65,11 @@ def build_figure():
         s.set_visible(False)
     ax_a.set_title(f"Share of papers giving each detail ({YEAR}, %)", loc="left", fontsize=7.6)
 
-    # b: years, packages weighted equally
+    # b: years, for the packages with at least 100 papers in each year (ImageJ/Fiji, CellProfiler)
     years = sorted(int(y) for y in p.year.unique())
-    g = p[p.signal.isin(GENERAL)].groupby(["year", "signal"]).pct.mean().unstack(0)
+    n = p.groupby(["tool_id", "year"]).n.first().unstack()
+    keep = [t for t in TOOLS if t in n.index and (n.loc[t].reindex(years) >= 100).all()]
+    g = p[p.signal.isin(GENERAL) & p.tool_id.isin(keep)].groupby(["year", "signal"]).pct.mean().unstack(0)
     g = g.reindex([s for s in GENERAL])
     y = np.arange(len(g))
     h = 0.8 / len(years)
@@ -78,7 +80,7 @@ def build_figure():
     ax_b.set_yticks(y, [labels[s] for s in g.index], fontsize=6.4)
     ax_b.invert_yaxis()
     ax_b.set_xlim(0, max(60, float(np.nanmax(g.values)) + 5))
-    ax_b.set_xlabel("Papers (%), mean of the six packages", fontsize=6.8)
+    ax_b.set_xlabel("Papers (%), mean of " + " and ".join(fs.tool_label(names[t]) for t in keep), fontsize=6.8)
     ax_b.spines[["top", "right", "left"]].set_visible(False)
     ax_b.tick_params(axis="y", length=0)
     ax_b.grid(axis="x", color=fs.GRID, lw=0.6)
