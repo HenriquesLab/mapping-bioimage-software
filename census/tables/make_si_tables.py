@@ -189,6 +189,20 @@ def repro() -> str:
             rows.append(row)
     return _md(pd.DataFrame(rows))
 
+def repro_validation() -> str:
+    """Fresh-sample (round 2) validation of the whole-article signals: annotator
+    agreement, kappa and pattern accuracy against the shared labels."""
+    v = pd.read_csv(PROCESSED_DIR / 'reproducibility' / 'reproducibility_audit_validation_r2.csv')
+    labs = {'raw_images': 'Images deposited', 'threshold_inclusion': 'Thresholds, inclusion',
+            'parameters': 'Parameters', 'preprocessing': 'Pre-/post-processing',
+            'environment': 'Computing setup', 'dep_versions': 'Other software versions',
+            'dl_model': 'DL model', 'dl_training': 'DL training', 'dl_weights': 'DL weights'}
+    rows = [{'Signal': labs[r.signal], 'Items': int(r.items), 'Agreement (%)': f'{r.annotator_agreement_pct:.0f}',
+             'Kappa': f'{r.kappa:.2f}', 'Precision (%)': '' if pd.isna(r.precision_pct) else f'{r.precision_pct:.0f}',
+             'Recall (%)': '' if pd.isna(r.recall_pct) else f'{r.recall_pct:.0f}'}
+            for r in v.itertuples(index=False) if r.signal in labs]
+    return _md(pd.DataFrame(rows))
+
 def mesh() -> str:
     """Keyword-positive papers with MeSH and sampling-adjusted agreement."""
     data = pd.read_csv(PROCESSED_DIR / 'mesh_check_2021_2025.csv')
@@ -517,7 +531,8 @@ def drake() -> str:
 
 TABLES = {"registry": registry, "methods_micro": methods_micro, "literature": literature, "adoption": adoption,
           "deep_learning": deep_learning, "methods_section": methods_section,
-          "validation": validation, "reporting": reporting, "repro": repro, "audit_area": audit_area, "mesh": mesh,
+          "validation": validation, "reporting": reporting, "repro": repro, "reprovalidation": repro_validation,
+          "audit_area": audit_area, "mesh": mesh,
           "wildcard": wildcard, "queryerrors": queryerrors, "citations": citations,
           "preprints": preprints, "drake": drake}
 # Kept in data/processed/ and the notebooks; the SI no longer prints them.

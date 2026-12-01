@@ -1,0 +1,10 @@
+signal,items,annotators,annotator_agreement_pct,kappa,consensus_items,consensus_positive,pattern_tp,pattern_fp,pattern_fn,precision_pct,recall_pct,pattern_vs_consensus_agreement_pct
+raw_images,60,round2_annotator vs round2_scout,95.0,0.8,57,7,4,0,3,100.0,57.1,94.7
+threshold_inclusion,60,round2_annotator vs round2_scout,90.0,0.8,54,22,14,3,8,82.4,63.6,79.6
+parameters,60,round2_annotator vs round2_scout,86.7,0.71,52,18,16,6,2,72.7,88.9,84.6
+preprocessing,60,round2_annotator vs round2_scout,85.0,0.7,51,23,20,3,3,87.0,87.0,88.2
+environment,60,round2_annotator vs round2_scout,95.0,0.7,57,4,3,5,1,37.5,75.0,89.5
+dep_versions,60,round2_annotator vs round2_scout,88.3,0.76,53,32,19,1,13,95.0,59.4,73.6
+dl_model,25,round2_annotator vs round2_scout,96.0,0.92,24,12,10,2,2,83.3,83.3,83.3
+dl_training,25,round2_annotator vs round2_scout,88.0,0.69,22,5,5,2,0,71.4,100.0,90.9
+dl_weights,25,round2_annotator vs round2_scout,100.0,1.0,25,4,0,0,4,,0.0,84.0

@@ -21,6 +21,11 @@ All runs went through child agents of the Pi coding harness. Each annotator rece
 | | replicates 2 and 3 | `syn` | as replicate 1 | 77e6e66, 2026-10-06 |
 | | replicates 2 and 3 | `gemini` | as replicate 1 | 77e6e66, 2026-10-06 |
 
+| Reproducibility-audit text patterns (`repro`), development round | first | `annotator` | a Pi house lane (`annotator`); the resolved model identifier was not recorded | 3eee59a, 2026-12-01 |
+| | first | `scout` | a Pi house lane (`scout`); the resolved model identifier was not recorded | 3eee59a, 2026-12-01 |
+| Reproducibility-audit text patterns (`repro`), fresh validation sample | second | `round2_annotator` | a Pi house lane (`annotator`); the resolved model identifier was not recorded | pending commit, 2026-12-01 |
+| | second | `round2_scout` | a Pi house lane (`scout`); the resolved model identifier was not recorded | pending commit, 2026-12-01 |
+
 The single-annotator labels kept in `data/validation/*.csv` from before the replicate design (alias precision, deep-learning vocabulary, research-area keywords, Cellpose workflow) do not record their annotator. The manuscript reports none of their numbers.
 
 Future runs should record the resolved model identifier in each batch manifest, which removes the gaps above.
