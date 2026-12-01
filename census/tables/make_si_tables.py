@@ -172,7 +172,7 @@ def repro() -> str:
     names = {"imagej": "ImageJ/Fiji", "qupath": "QuPath", "cellprofiler": "CellProfiler",
              "napari": "napari", "cellpose": "Cellpose", "stardist": "StarDist"}
     cols = [("threshold_inclusion", "Thresholds, inclusion"), ("parameters", "Parameters"),
-            ("preprocessing", "Pre-/post-processing"), ("environment", "Environment"),
+            ("preprocessing", "Pre-/post-processing"), ("environment", "Computing setup"),
             ("dep_versions", "Other software versions"), ("raw_images", "Images deposited"),
             ("dl_model", "DL model"), ("dl_training", "DL training"), ("dl_weights", "DL weights")]
     w = p.pivot_table(index=["tool_id", "year"], columns="signal", values="pct")
