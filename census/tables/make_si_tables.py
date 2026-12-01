@@ -166,6 +166,29 @@ def reporting() -> str:
     return _md(pd.DataFrame(rows))
 
 
+def repro() -> str:
+    """Whole-article signals by package and year (shares in %, Wilson 95% intervals in the CSV)."""
+    p = pd.read_csv(PROCESSED_DIR / "reproducibility" / "reproducibility_audit.csv")
+    names = {"imagej": "ImageJ/Fiji", "qupath": "QuPath", "cellprofiler": "CellProfiler",
+             "napari": "napari", "cellpose": "Cellpose", "stardist": "StarDist"}
+    cols = [("threshold_inclusion", "Thresholds, inclusion (%)"), ("parameters", "Parameters (%)"),
+            ("preprocessing", "Pre-/post-processing (%)"), ("environment", "Environment (%)"),
+            ("dep_versions", "Other software versions (%)"), ("raw_images", "Images deposited (%)"),
+            ("dl_model", "DL model (%)"), ("dl_training", "DL training (%)"), ("dl_weights", "DL weights (%)")]
+    w = p.pivot_table(index=["tool_id", "year"], columns="signal", values="pct")
+    n = p.groupby(["tool_id", "year"]).n.first()
+    rows = []
+    for tool in names:
+        for year in sorted(p.year.unique()):
+            if (tool, year) not in w.index:
+                continue
+            r = w.loc[(tool, year)]
+            row = {"Package": names[tool], "Year": int(year), "Read (n)": _n(n.loc[(tool, year)])}
+            for key, lab in cols:
+                row[lab] = _pct(r[key]) if key in r and pd.notna(r[key]) else ""
+            rows.append(row)
+    return _md(pd.DataFrame(rows))
+
 def mesh() -> str:
     """Keyword-positive papers with MeSH and sampling-adjusted agreement."""
     data = pd.read_csv(PROCESSED_DIR / 'mesh_check_2021_2025.csv')
@@ -494,7 +517,7 @@ def drake() -> str:
 
 TABLES = {"registry": registry, "methods_micro": methods_micro, "literature": literature, "adoption": adoption,
           "deep_learning": deep_learning, "methods_section": methods_section,
-          "validation": validation, "reporting": reporting, "audit_area": audit_area, "mesh": mesh,
+          "validation": validation, "reporting": reporting, "repro": repro, "audit_area": audit_area, "mesh": mesh,
           "wildcard": wildcard, "queryerrors": queryerrors, "citations": citations,
           "preprints": preprints, "drake": drake}
 # Kept in data/processed/ and the notebooks; the SI no longer prints them.
