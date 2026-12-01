@@ -90,12 +90,20 @@ def _texts(pmcid: str) -> tuple[str, str]:
     return '\n'.join(methods)[:MAX_METHODS], '\n'.join(avail)[:6000]
 
 
-def sample() -> None:
+def sample(years: list[int] | None = None) -> None:
+    """Each year-package stratum has its own seed, so strata drawn later (2015, 2020)
+    leave earlier draws unchanged. Items append to ITEMS; existing strata are kept."""
     papers = pd.read_csv(ra.OUT / 'reproducibility_audit_papers.csv')
     ok = papers[papers.analysed]
-    rng = random.Random(SEED)
-    items = []
+    if years:
+        ok = ok[ok.year.isin(years)]
+    old = [json.loads(x) for x in open(ITEMS)] if ITEMS.exists() else []
+    done = {(it['year'], it['tool_id']) for it in old}
+    items = list(old)
     for (year, tool), g in ok.groupby(['year', 'tool_id']):
+        if (int(year), tool) in done:
+            continue
+        rng = random.Random(f'{SEED}-{int(year)}-{tool}')
         k = PER_STRATUM.get(int(year), 0)
         keys = sorted(set(g.pmcid))
         for pmcid in sorted(rng.sample(keys, min(k, len(keys)))):
@@ -106,7 +114,7 @@ def sample() -> None:
     with open(ITEMS, 'w') as fh:
         for it in items:
             fh.write(json.dumps(it, ensure_ascii=False) + '\n')
-    print(f'wrote {len(items)} items to {ITEMS}')
+    print(f'wrote {len(items)} items ({len(items) - len(old)} new) to {ITEMS}')
 
 
 def _signals_for(tool: str) -> list[str]:
@@ -114,7 +122,7 @@ def _signals_for(tool: str) -> list[str]:
 
 
 def prompt(item: dict) -> str:
-    tool = ba.load_registry().by_id(item['tool_id']).name if hasattr(ba, 'load_registry') else item['tool_id']
+    tool = ba.load_registry().by_id(item['tool_id']).name
     sigs = _signals_for(item['tool_id'])
     defs = '\n'.join(f'- {s}: {DEFINITIONS[s].format(tool=tool)}' for s in sigs)
     return (f'Item {item["item_id"]}. This paper names the image-analysis package {tool}.\n'
@@ -125,13 +133,16 @@ def prompt(item: dict) -> str:
             + ', '.join(f'"{s}": 0 or 1' for s in sigs) + '}')
 
 
-def batches() -> None:
+def batches(years: list[int] | None = None) -> None:
     BATCH.mkdir(parents=True, exist_ok=True)
     items = [json.loads(x) for x in open(ITEMS)]
-    for i in range(0, len(items), 10):
-        (BATCH / f'batch_{i // 10 + 1:02d}.txt').write_text(
-            '\n\n#####\n\n'.join(prompt(it) for it in items[i:i + 10]))
-    print(f'wrote {(len(items) + 9) // 10} batches to {BATCH}')
+    if years:
+        items = [it for it in items if it['year'] in years]
+    tag = '-'.join(map(str, years)) if years else 'all'
+    for i in range(0, len(items), 6):
+        (BATCH / f'batch_{tag}_{i // 6 + 1:02d}.txt').write_text(
+            '\n\n#####\n\n'.join(prompt(it) for it in items[i:i + 6]))
+    print(f'wrote {(len(items) + 5) // 6} batches to {BATCH}')
 
 
 def score() -> None:
@@ -170,4 +181,10 @@ def score() -> None:
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('command', choices=['sample', 'batches', 'score'])
-    {'sample': sample, 'batches': batches, 'score': score}[ap.parse_args().command]()
+    ap.add_argument('--years', default='')
+    a = ap.parse_args()
+    yrs = [int(y) for y in a.years.split(',') if y] or None
+    if a.command == 'score':
+        score()
+    else:
+        {'sample': sample, 'batches': batches}[a.command](yrs)
