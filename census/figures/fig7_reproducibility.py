@@ -55,7 +55,7 @@ def build_figure():
             if np.isnan(v):
                 ax_a.text(j, i, "–", ha="center", va="center", fontsize=6.2, color=fs.MUTED)
             else:
-                ax_a.text(j, i, f"{v:.0f}", ha="center", va="center", fontsize=6.2,
+                ax_a.text(j, i, f"{np.floor(v + 0.5):.0f}", ha="center", va="center", fontsize=6.2,
                           color="white" if v >= 55 else fs.INK)
     ax_a.set_yticks(range(len(SIGNALS)), [lab for _, lab in SIGNALS], fontsize=6.4)
     ax_a.set_xticks(range(len(TOOLS)), [fs.tool_label(names[t]) for t in TOOLS], fontsize=6.4,

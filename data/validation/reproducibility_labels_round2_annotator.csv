@@ -7,7 +7,6 @@ item_id,raw_images,threshold_inclusion,parameters,preprocessing,environment,dep_
 2015-imagej-PMC4312074,0,0,0,0,0,1,,,
 2015-imagej-PMC4453070,0,0,0,1,0,1,,,
 2015-imagej-PMC4585748,0,0,0,0,0,0,,,
-2020-cellpose-PMC7576117,1,0,1,1,1,1,1.0,0.0,0.0
 2020-cellpose-PMC7771960,0,0,1,1,1,1,0.0,0.0,0.0
 2020-cellprofiler-PMC7303735,0,1,0,1,0,0,,,
 2020-cellprofiler-PMC7394718,0,0,0,1,0,1,,,
@@ -59,3 +58,4 @@ item_id,raw_images,threshold_inclusion,parameters,preprocessing,environment,dep_
 2025-stardist-PMC12549960,1,0,0,0,0,0,0.0,0.0,0.0
 2025-stardist-PMC12597831,0,0,0,0,0,1,0.0,0.0,0.0
 2025-stardist-PMC12683761,0,1,1,1,0,1,1.0,0.0,0.0
+2020-cellpose-PMC7771960,0,1,1,1,1,1,0,0,0

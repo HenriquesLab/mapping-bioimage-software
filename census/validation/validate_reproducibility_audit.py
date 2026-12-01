@@ -114,12 +114,21 @@ def sample(years: list[int] | None = None, round2: bool = False) -> None:
     drawn = 0
     for (year, tool), g in ok.groupby(['year', 'tool_id']):
         if round2:
-            pass
+            # top up strata below quota; a paper drawn once (any round, any stratum)
+            # never enters the validation sample again
+            k = per.get(int(year), 0) - sum(1 for it in old
+                                            if it.get('round') == 2
+                                            and (it['year'], it['tool_id']) == (int(year), tool))
+            if k <= 0:
+                continue
+            exclude = {p for (_, _, p) in used}
         elif (int(year), tool) in done:
             continue
+        else:
+            k = per.get(int(year), 0)
+            exclude = {p for (y, t, p) in used if (y, t) == (int(year), tool)}
         rng = random.Random(f'{seed}-{int(year)}-{tool}')
-        k = per.get(int(year), 0)
-        keys = sorted(set(g.pmcid) - {p for (y, t, p) in used if (y, t) == (int(year), tool)})
+        keys = sorted(set(g.pmcid) - exclude)
         for pmcid in sorted(rng.sample(keys, min(k, len(keys)))):
             methods, avail = _texts(pmcid)
             it = dict(item_id=f'{year}-{tool}-{pmcid}', year=int(year), tool_id=tool,
