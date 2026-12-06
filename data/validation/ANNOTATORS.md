@@ -24,7 +24,9 @@ All runs went through child agents of the Pi coding harness. Each annotator rece
 | Reproducibility-audit text patterns (`repro`), development round | first | `annotator` | a Pi house lane (`annotator`); the resolved model identifier was not recorded | 3eee59a, 2026-12-01 |
 | | first | `scout` | a Pi house lane (`scout`); the resolved model identifier was not recorded | 3eee59a, 2026-12-01 |
 | Reproducibility-audit text patterns (`repro`), fresh validation sample | second | `round2_annotator` | a Pi house lane (`annotator`); the resolved model identifier was not recorded | pending commit, 2026-12-01 |
-| | second | `round2_scout` | a Pi house lane (`scout`); the resolved model identifier was not recorded | pending commit, 2026-12-01 |
+| | second | `round2_scout` | a Pi house lane (`scout`); the resolved model identifier was not recorded | 25ff7f3, 2026-12-01 |
+| Reproducibility-audit text patterns (`repro`), fresh validation sample, relabelled (reported) | third | `round3_deepseek` | `openrouter/deepseek/deepseek-v4.1-flash-1017` (DeepSeek-V4.1-Flash) | 2026-12-06 |
+| | third | `round3_glm` | `openrouter/z-ai/glm-5.3-flash` (GLM-5.3-Flash) | 2026-12-06 |
 
 The single-annotator labels kept in `data/validation/*.csv` from before the replicate design (alias precision, deep-learning vocabulary, research-area keywords, Cellpose workflow) do not record their annotator. The manuscript reports none of their numbers.
 

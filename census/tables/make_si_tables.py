@@ -190,9 +190,9 @@ def repro() -> str:
     return _md(pd.DataFrame(rows))
 
 def repro_validation() -> str:
-    """Fresh-sample (round 2) validation of the whole-article signals: annotator
+    """Fresh-sample validation (round-3 labels) of the whole-article signals: annotator
     agreement, kappa and pattern accuracy against the shared labels."""
-    v = pd.read_csv(PROCESSED_DIR / 'reproducibility' / 'reproducibility_audit_validation_r2.csv')
+    v = pd.read_csv(PROCESSED_DIR / 'reproducibility' / 'reproducibility_audit_validation_r3.csv')
     labs = {'raw_images': 'Images deposited', 'threshold_inclusion': 'Thresholds, inclusion',
             'parameters': 'Parameters', 'preprocessing': 'Pre-/post-processing',
             'environment': 'Computing setup', 'dep_versions': 'Other software versions',
