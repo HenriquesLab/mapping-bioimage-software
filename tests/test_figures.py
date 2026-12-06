@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 MODULES = [
     "fig1_overview", "fig2_landscape", "fig3_citations", "fig4_reach", "fig5_domains",
-    "fig6_deep_learning", "sfig1_history", "sfig2_terms", "sfig3_triangulation",
+    "fig6_deep_learning", "fig7_reproducibility", "sfig1_history", "sfig2_terms", "sfig3_triangulation",
 ]
 
 

@@ -1,6 +1,6 @@
 # Reproduce the paper figures and tables
 
-These eleven notebooks render every panel of the ten publication figures and build all 15 supplementary tables from committed data. They run offline in a standalone clone and in the manuscript repository's `scripts/` checkout. They do not need article text or raw API caches. The main text contains no tables.
+These eleven notebooks render every panel of the ten publication figures and build all 15 supplementary tables from committed data. They run offline in a standalone clone and in the manuscript repository's `scripts/` checkout. They do not need article text or raw API caches. Main-text Table 1 is a reporting checklist and holds no computed data.
 
 ## Coverage map
 
@@ -14,6 +14,7 @@ Figure targets use the manuscript PNG stem. Each figure notebook ends with **Ren
 | Figure4__reach | [Figure4.ipynb](Figure4.ipynb) | Reconstruct panel quantities; Render all panels, a-b |
 | Figure5__domains | [Figure5.ipynb](Figure5.ipynb) | Reconstruct panel quantities; Microscope-control programs; Render all panels, complete matrix |
 | Figure6__deep_learning | [Figure6.ipynb](Figure6.ipynb) | Reconstruct panel quantities; Render all panels, a-d |
+| Figure7__reproducibility | [Figure7.ipynb](Figure7.ipynb) | Reconstruct panel quantities; Render all panels, a-b |
 | SFigure1__history | [SFigure1.ipynb](SFigure1.ipynb) | Reconstruct 1995-2025 corpus shares; Render all package panels and corpus size |
 | SFigure2__terms | [SFigure2.ipynb](SFigure2.ipynb) | Reconstruct panel quantities; Render all panels, a-h |
 | SFigure3__triangulation | [SFigure3.ipynb](SFigure3.ipynb) | Reconstruct panel quantities; Render all panels, a-c and label column |
@@ -32,6 +33,8 @@ Figure targets use the manuscript PNG stem. Each figure notebook ends with **Ren
 | citations | [SupplementaryTables.ipynb](SupplementaryTables.ipynb) | citations |
 | preprints | [SupplementaryTables.ipynb](SupplementaryTables.ipynb) | preprints |
 | drake | [SupplementaryTables.ipynb](SupplementaryTables.ipynb) | drake |
+| repro | [SupplementaryTables.ipynb](SupplementaryTables.ipynb) | repro |
+| reprovalidation | [SupplementaryTables.ipynb](SupplementaryTables.ipynb) | reprovalidation |
 
 The manuscript working folder also contains two historical PNGs which the current paper does not reference. They are outside the publication targets. The corresponding notebooks identify them under **Historical variant**:
 
