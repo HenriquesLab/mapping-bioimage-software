@@ -2,13 +2,13 @@ cff-version: 1.2.0
 message: "Please cite this software and its archived data."
 type: software
 title: "mapping-bioimage-software: data and code for Mapping bioimage-analysis software adoption in microscopy"
-version: "2026.12.01"
-date-released: "2026-12-06"
+version: "2026.12.01.1"
+date-released: "2026-12-07"
 repository-code: "https://github.com/HenriquesLab/mapping-bioimage-software"
-doi: "10.5281/zenodo.24907551"
+doi: "10.5281/zenodo.24929932"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.24907551"
+    value: "10.5281/zenodo.24929932"
 license:
   - MIT
   - CC-BY-4.0
