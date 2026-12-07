@@ -1,0 +1,10 @@
+signal,items,annotators,annotator_agreement_pct,kappa,consensus_items,consensus_positive,pattern_tp,pattern_fp,pattern_fn,precision_pct,recall_pct,pattern_vs_consensus_agreement_pct
+raw_images,60,round4_deepseek vs round4_glm,100.0,1.0,60,10,4,0,6,100.0,40.0,90.0
+threshold_inclusion,60,round4_deepseek vs round4_glm,86.7,0.72,52,33,17,1,16,94.4,51.5,67.3
+parameters,60,round4_deepseek vs round4_glm,86.7,0.73,52,29,24,1,5,96.0,82.8,88.5
+preprocessing,60,round4_deepseek vs round4_glm,95.0,0.89,57,37,25,0,12,100.0,67.6,78.9
+environment,60,round4_deepseek vs round4_glm,95.0,0.7,57,4,3,3,1,50.0,75.0,93.0
+dep_versions,60,round4_deepseek vs round4_glm,98.3,0.96,59,43,20,0,23,100.0,46.5,61.0
+dl_model,25,round4_deepseek vs round4_glm,92.0,0.84,23,13,11,2,2,84.6,84.6,82.6
+dl_training,25,round4_deepseek vs round4_glm,96.0,0.9,24,7,7,2,0,77.8,100.0,91.7
+dl_weights,25,round4_deepseek vs round4_glm,92.0,0.62,23,2,0,0,2,,0.0,91.3

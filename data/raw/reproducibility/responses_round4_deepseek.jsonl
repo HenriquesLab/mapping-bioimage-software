@@ -1,0 +1,60 @@
+{"item_id": "2015-cellprofiler-PMC4423948", "raw_images": 0, "threshold_inclusion": 0, "parameters": 0, "preprocessing": 0, "environment": 0, "dep_versions": 0}
+{"item_id": "2015-cellprofiler-PMC4566031", "raw_images": 0, "threshold_inclusion": 0, "parameters": 0, "preprocessing": 0, "environment": 0, "dep_versions": 1}
+{"item_id": "2015-cellprofiler-PMC4627063", "raw_images": 0, "threshold_inclusion": 0, "parameters": 1, "preprocessing": 1, "environment": 0, "dep_versions": 0}
+{"item_id": "2015-cellprofiler-PMC4670727", "raw_images": 0, "threshold_inclusion": 1, "parameters": 1, "preprocessing": 1, "environment": 0, "dep_versions": 0}
+{"item_id": "2015-imagej-PMC4304414", "raw_images": 0, "threshold_inclusion": 1, "parameters": 0, "preprocessing": 0, "environment": 0, "dep_versions": 0}
+{"item_id": "2015-imagej-PMC4312074", "raw_images": 0, "threshold_inclusion": 0, "parameters": 0, "preprocessing": 0, "environment": 0, "dep_versions": 1}
+{"item_id": "2015-imagej-PMC4453070", "raw_images": 0, "threshold_inclusion": 0, "parameters": 0, "preprocessing": 1, "environment": 0, "dep_versions": 1}
+{"item_id": "2015-imagej-PMC4585748", "raw_images": 0, "threshold_inclusion": 0, "parameters": 0, "preprocessing": 0, "environment": 0, "dep_versions": 0}
+{"item_id": "2020-cellpose-PMC7771960", "raw_images": 0, "threshold_inclusion": 1, "parameters": 1, "preprocessing": 1, "environment": 1, "dep_versions": 1, "dl_model": 0, "dl_training": 0, "dl_weights": 0}
+{"item_id": "2020-cellprofiler-PMC7303735", "raw_images": 0, "threshold_inclusion": 1, "parameters": 1, "preprocessing": 1, "environment": 0, "dep_versions": 0}
+{"item_id": "2020-cellprofiler-PMC7394718", "raw_images": 0, "threshold_inclusion": 1, "parameters": 1, "preprocessing": 1, "environment": 0, "dep_versions": 1}
+{"item_id": "2020-imagej-PMC7316825", "raw_images": 0, "threshold_inclusion": 0, "parameters": 0, "preprocessing": 0, "environment": 0, "dep_versions": 0}
+{"item_id": "2020-imagej-PMC7381668", "raw_images": 0, "threshold_inclusion": 0, "parameters": 0, "preprocessing": 1, "environment": 0, "dep_versions": 1}
+{"item_id": "2020-qupath-PMC7366713", "raw_images": 0, "threshold_inclusion": 1, "parameters": 1, "preprocessing": 1, "environment": 0, "dep_versions": 1}
+{"item_id": "2020-qupath-PMC7673395", "raw_images": 0, "threshold_inclusion": 0, "parameters": 0, "preprocessing": 0, "environment": 0, "dep_versions": 1}
+{"item_id": "2020-stardist-PMC7359569", "raw_images": 0, "threshold_inclusion": 1, "parameters": 1, "preprocessing": 1, "environment": 1, "dep_versions": 1, "dl_model": 1, "dl_training": 1, "dl_weights": 0}
+{"item_id": "2020-stardist-PMC7575595", "raw_images": 0, "threshold_inclusion": 1, "parameters": 0, "preprocessing": 1, "environment": 0, "dep_versions": 1, "dl_model": 0, "dl_training": 0, "dl_weights": 0}
+{"item_id": "2025-cellpose-PMC11807127", "raw_images": 1, "threshold_inclusion": 0, "parameters": 0, "preprocessing": 1, "environment": 0, "dep_versions": 1, "dl_model": 1, "dl_training": 0, "dl_weights": 0}
+{"item_id": "2025-cellpose-PMC11875792", "raw_images": 0, "threshold_inclusion": 1, "parameters": 1, "preprocessing": 0, "environment": 0, "dep_versions": 0, "dl_model": 0, "dl_training": 0, "dl_weights": 0}
+{"item_id": "2025-cellpose-PMC11914649", "raw_images": 0, "threshold_inclusion": 1, "parameters": 1, "preprocessing": 1, "environment": 0, "dep_versions": 1, "dl_model": 1, "dl_training": 0, "dl_weights": 0}
+{"item_id": "2025-cellpose-PMC11941029", "raw_images": 0, "threshold_inclusion": 1, "parameters": 1, "preprocessing": 1, "environment": 0, "dep_versions": 1, "dl_model": 1, "dl_training": 1, "dl_weights": 0}
+{"item_id": "2025-cellpose-PMC12128968", "raw_images": 0, "threshold_inclusion": 0, "parameters": 0, "preprocessing": 1, "environment": 0, "dep_versions": 0, "dl_model": 1, "dl_training": 0, "dl_weights": 0}
+{"item_id": "2025-cellpose-PMC12314343", "raw_images": 0, "threshold_inclusion": 1, "parameters": 1, "preprocessing": 1, "environment": 0, "dep_versions": 1, "dl_model": 0, "dl_training": 0, "dl_weights": 0}
+{"item_id": "2025-cellpose-PMC12482169", "raw_images": 0, "threshold_inclusion": 0, "parameters": 1, "preprocessing": 1, "environment": 0, "dep_versions": 1, "dl_model": 0, "dl_training": 0, "dl_weights": 0}
+{"item_id": "2025-cellprofiler-PMC11802453", "raw_images": 0, "threshold_inclusion": 0, "parameters": 1, "preprocessing": 1, "environment": 0, "dep_versions": 1}
+{"item_id": "2025-cellprofiler-PMC11811211", "raw_images": 1, "threshold_inclusion": 1, "parameters": 1, "preprocessing": 1, "environment": 1, "dep_versions": 1}
+{"item_id": "2025-cellprofiler-PMC12222617", "raw_images": 1, "threshold_inclusion": 1, "parameters": 1, "preprocessing": 1, "environment": 0, "dep_versions": 0}
+{"item_id": "2025-cellprofiler-PMC12400219", "raw_images": 0, "threshold_inclusion": 0, "parameters": 1, "preprocessing": 0, "environment": 0, "dep_versions": 1}
+{"item_id": "2025-cellprofiler-PMC12412656", "raw_images": 0, "threshold_inclusion": 0, "parameters": 0, "preprocessing": 1, "environment": 0, "dep_versions": 0}
+{"item_id": "2025-cellprofiler-PMC12652715", "raw_images": 0, "threshold_inclusion": 0, "parameters": 0, "preprocessing": 0, "environment": 0, "dep_versions": 1}
+{"item_id": "2025-cellprofiler-PMC12737038", "raw_images": 0, "threshold_inclusion": 1, "parameters": 1, "preprocessing": 1, "environment": 0, "dep_versions": 1}
+{"item_id": "2025-imagej-PMC11742490", "raw_images": 0, "threshold_inclusion": 0, "parameters": 0, "preprocessing": 0, "environment": 0, "dep_versions": 1}
+{"item_id": "2025-imagej-PMC11832397", "raw_images": 0, "threshold_inclusion": 0, "parameters": 0, "preprocessing": 0, "environment": 0, "dep_versions": 1}
+{"item_id": "2025-imagej-PMC11847374", "raw_images": 0, "threshold_inclusion": 1, "parameters": 1, "preprocessing": 0, "environment": 0, "dep_versions": 1}
+{"item_id": "2025-imagej-PMC12030370", "raw_images": 0, "threshold_inclusion": 0, "parameters": 0, "preprocessing": 0, "environment": 0, "dep_versions": 0}
+{"item_id": "2025-imagej-PMC12116035", "raw_images": 0, "threshold_inclusion": 0, "parameters": 0, "preprocessing": 0, "environment": 0, "dep_versions": 1}
+{"item_id": "2025-imagej-PMC12281271", "raw_images": 0, "threshold_inclusion": 1, "parameters": 0, "preprocessing": 1, "environment": 0, "dep_versions": 1}
+{"item_id": "2025-imagej-PMC12775512", "raw_images": 0, "threshold_inclusion": 0, "parameters": 0, "preprocessing": 0, "environment": 0, "dep_versions": 1}
+{"item_id": "2025-napari-PMC11695946", "raw_images": 0, "threshold_inclusion": 1, "parameters": 1, "preprocessing": 1, "environment": 0, "dep_versions": 0, "dl_model": 1, "dl_training": 0, "dl_weights": 0}
+{"item_id": "2025-napari-PMC11974384", "raw_images": 1, "threshold_inclusion": 1, "parameters": 1, "preprocessing": 1, "environment": 1, "dep_versions": 0, "dl_model": 1, "dl_training": 1, "dl_weights": 1}
+{"item_id": "2025-napari-PMC12343940", "raw_images": 1, "threshold_inclusion": 1, "parameters": 1, "preprocessing": 1, "environment": 0, "dep_versions": 1, "dl_model": 0, "dl_training": 0, "dl_weights": 0}
+{"item_id": "2025-napari-PMC12433390", "raw_images": 1, "threshold_inclusion": 1, "parameters": 1, "preprocessing": 1, "environment": 0, "dep_versions": 1, "dl_model": 1, "dl_training": 0, "dl_weights": 0}
+{"item_id": "2025-napari-PMC12448140", "raw_images": 1, "threshold_inclusion": 1, "parameters": 1, "preprocessing": 1, "environment": 0, "dep_versions": 0, "dl_model": 0, "dl_training": 0, "dl_weights": 0}
+{"item_id": "2025-napari-PMC12520975", "raw_images": 1, "threshold_inclusion": 1, "parameters": 1, "preprocessing": 1, "environment": 0, "dep_versions": 1, "dl_model": 1, "dl_training": 1, "dl_weights": 0}
+{"item_id": "2025-napari-PMC12586439", "raw_images": 0, "threshold_inclusion": 1, "parameters": 0, "preprocessing": 0, "environment": 0, "dep_versions": 1, "dl_model": 1, "dl_training": 0, "dl_weights": 0}
+{"item_id": "2025-qupath-PMC11785723", "raw_images": 0, "threshold_inclusion": 1, "parameters": 0, "preprocessing": 0, "environment": 0, "dep_versions": 1}
+{"item_id": "2025-qupath-PMC11949020", "raw_images": 0, "threshold_inclusion": 1, "parameters": 1, "preprocessing": 0, "environment": 0, "dep_versions": 1}
+{"item_id": "2025-qupath-PMC12092492", "raw_images": 0, "threshold_inclusion": 0, "parameters": 1, "preprocessing": 1, "environment": 0, "dep_versions": 1}
+{"item_id": "2025-qupath-PMC12363127", "raw_images": 0, "threshold_inclusion": 1, "parameters": 0, "preprocessing": 0, "environment": 0, "dep_versions": 1}
+{"item_id": "2025-qupath-PMC12411263", "raw_images": 0, "threshold_inclusion": 1, "parameters": 1, "preprocessing": 1, "environment": 0, "dep_versions": 1}
+{"item_id": "2025-qupath-PMC12445587", "raw_images": 0, "threshold_inclusion": 0, "parameters": 0, "preprocessing": 0, "environment": 0, "dep_versions": 1}
+{"item_id": "2025-qupath-PMC12847812", "raw_images": 0, "threshold_inclusion": 1, "parameters": 0, "preprocessing": 0, "environment": 0, "dep_versions": 1}
+{"item_id": "2025-stardist-PMC11769680", "raw_images": 1, "threshold_inclusion": 1, "parameters": 1, "preprocessing": 1, "environment": 0, "dep_versions": 1, "dl_model": 0, "dl_training": 1, "dl_weights": 1}
+{"item_id": "2025-stardist-PMC12206505", "raw_images": 0, "threshold_inclusion": 1, "parameters": 1, "preprocessing": 1, "environment": 1, "dep_versions": 1, "dl_model": 1, "dl_training": 1, "dl_weights": 1}
+{"item_id": "2025-stardist-PMC12276355", "raw_images": 0, "threshold_inclusion": 1, "parameters": 1, "preprocessing": 1, "environment": 0, "dep_versions": 1, "dl_model": 0, "dl_training": 0, "dl_weights": 0}
+{"item_id": "2025-stardist-PMC12487671", "raw_images": 0, "threshold_inclusion": 0, "parameters": 1, "preprocessing": 1, "environment": 0, "dep_versions": 1, "dl_model": 1, "dl_training": 0, "dl_weights": 0}
+{"item_id": "2025-stardist-PMC12549960", "raw_images": 1, "threshold_inclusion": 0, "parameters": 1, "preprocessing": 1, "environment": 0, "dep_versions": 0, "dl_model": 0, "dl_training": 0, "dl_weights": 0}
+{"item_id": "2025-stardist-PMC12597831", "raw_images": 0, "threshold_inclusion": 1, "parameters": 1, "preprocessing": 1, "environment": 0, "dep_versions": 1, "dl_model": 0, "dl_training": 0, "dl_weights": 0}
+{"item_id": "2025-stardist-PMC12683761", "raw_images": 0, "threshold_inclusion": 1, "parameters": 1, "preprocessing": 1, "environment": 0, "dep_versions": 1, "dl_model": 1, "dl_training": 1, "dl_weights": 0}
+{"item_id": "2020-cellpose-PMC7695456", "raw_images": 0, "threshold_inclusion": 1, "parameters": 1, "preprocessing": 1, "environment": 0, "dep_versions": 0, "dl_model": 1, "dl_training": 0, "dl_weights": 0}
