@@ -79,6 +79,10 @@ def scan_file(path, relative):
 
     if path.suffix == '.json':
         walk(json.loads(path.read_text(encoding='utf-8')))
+    elif path.suffix == '.jsonl':
+        for line in path.read_text(encoding='utf-8').splitlines():
+            if line.strip():
+                walk(json.loads(line))
     else:
         opener = gzip.open if path.name.endswith('.gz') else open
         with opener(path, 'rt', encoding='utf-8-sig', newline='') as stream:
@@ -103,11 +107,11 @@ def test_scanner_rejects_article_title(tmp_path, prefix):
     assert scan_file(path, Path('probe.csv')) == ['probe.csv: title (text key)']
 
 
-@pytest.mark.parametrize('suffix', ['.csv', '.csv.gz', '.json'])
+@pytest.mark.parametrize('suffix', ['.csv', '.csv.gz', '.json', '.jsonl'])
 def test_scanner_rejects_unlabelled_prose(tmp_path, suffix):
     path = tmp_path / ('probe' + suffix)
-    if suffix == '.json':
-        path.write_text(json.dumps({'nested': [{'details': PROSE}]}))
+    if suffix in ('.json', '.jsonl'):
+        path.write_text(json.dumps({'nested': [{'details': PROSE}]}) + '\n')
         field = 'nested.details'
     else:
         opener = gzip.open if suffix.endswith('.gz') else open
@@ -185,6 +189,6 @@ def test_tracked_data_contains_no_article_text():
                      for p in (ROOT / 'notebooks/data').rglob('*') if p.is_file()]
     findings = []
     for name in sorted(set(tracked + notebook_data)):
-        if name.endswith(('.csv', '.csv.gz', '.json')):
+        if name.endswith(('.csv', '.csv.gz', '.json', '.jsonl')):
             findings.extend(scan_file(ROOT / name, Path(name)))
     assert not findings, '\n'.join(findings)
