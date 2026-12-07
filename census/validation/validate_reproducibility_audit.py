@@ -15,6 +15,10 @@ files go to data/validation/reproducibility_labels_<annotator>.csv (item_id plus
 one 0/1 column per signal; deep-learning signals blank for other packages).
 `score` writes agreement, Cohen's kappa, and the precision and recall of the
 patterns against the items where both annotators agree.
+
+Article text is never committed. data/validation/reproducibility_items.csv records
+the drawn items by identifier; `items` refetches each article from Europe PMC and
+rebuilds the local item files (`--full` keeps the whole Methods, as round 4 used).
 """
 from __future__ import annotations
 
@@ -35,10 +39,13 @@ from census.validation.validate_reporting_audit import kappa
 SEED = '20261130-reproducibility-validation-v1'
 PER_STRATUM = {2025: 6, 2020: 2, 2015: 2}
 ITEMS = ra.RAW / 'validation_items.jsonl'
+ITEMS_FULL = ra.RAW / 'validation_items_full.jsonl'
 BATCH = ra.RAW / 'batches'
 VAL_DIR = DATA_DIR / 'validation'
 OUT = ra.OUT / 'reproducibility_audit_validation.csv'
-MAX_METHODS = 14000
+IDS = DATA_DIR / 'validation' / 'reproducibility_items.csv'
+ID_COLS = ['item_id', 'year', 'tool_id', 'pmcid', 'round']
+MAX_METHODS = 14000  # rounds 1-3 cut the Methods here; round 4 (--full) reads them whole
 _AVAIL = re.compile(r'(?i)\b(availab\w*|deposit\w*|zenodo|figshare|dryad|github|gitlab|BioImage Archive|'
                     r'Image Data Resource|EMPIAR|OMERO|osf\.io|accession|weights|on request)\b')
 
@@ -72,8 +79,11 @@ DEFINITIONS = {
 }
 
 
-def _texts(pmcid: str) -> tuple[str, str]:
-    root = ET.fromstring((ba.XML_DIR / f'{pmcid}.xml').read_text())
+def _texts(pmcid: str, max_methods: int | None = MAX_METHODS) -> tuple[str, str]:
+    xml = ba.fetch_xml(pmcid)
+    if not xml:
+        sys.exit(f'no Europe PMC full text for {pmcid}')
+    root = ET.fromstring(xml)
     ba._strip_citations(root)
     methods = [b for s in ba.methods_sections(root) for b in ba._blocks(s)]
     if not methods:
@@ -91,7 +101,32 @@ def _texts(pmcid: str) -> tuple[str, str]:
         if x not in seen:
             seen.add(x)
             avail.append(x)
-    return '\n'.join(methods)[:MAX_METHODS], '\n'.join(avail)[:6000]
+    return '\n'.join(methods)[:max_methods], '\n'.join(avail)[:6000]
+
+
+def write_ids(items: list[dict]) -> None:
+    pd.DataFrame([{c: it.get(c, 1) for c in ID_COLS} for it in items], columns=ID_COLS).to_csv(IDS, index=False)
+
+
+def rebuild_items(full: bool = False) -> None:
+    """Refetch the drawn articles and rebuild the local item file. --full writes the
+    round-2 sample (the one reported) with whole Methods to ITEMS_FULL."""
+    ids = pd.read_csv(IDS)
+    if full:
+        ids = ids[ids['round'] == 2]
+    out, items = (ITEMS_FULL if full else ITEMS), []
+    for r in ids.itertuples(index=False):
+        methods, avail = _texts(r.pmcid, None if full else MAX_METHODS)
+        it = dict(item_id=r.item_id, year=int(r.year), tool_id=r.tool_id, pmcid=r.pmcid,
+                  methods=methods, availability=avail)
+        if r.round == 2:
+            it['round'] = 2
+        items.append(it)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with open(out, 'w') as fh:
+        for it in items:
+            fh.write(json.dumps(it, ensure_ascii=False) + '\n')
+    print(f'wrote {len(items)} items to {out}')
 
 
 ROUND2_PER_STRATUM = {2025: 7, 2020: 2, 2015: 4}
@@ -141,6 +176,7 @@ def sample(years: list[int] | None = None, round2: bool = False) -> None:
     with open(ITEMS, 'w') as fh:
         for it in items:
             fh.write(json.dumps(it, ensure_ascii=False) + '\n')
+    write_ids(items)
     print(f'wrote {len(items)} items ({drawn} new) to {ITEMS}')
 
 
@@ -160,18 +196,31 @@ def prompt(item: dict) -> str:
             + ', '.join(f'"{s}": 0 or 1' for s in sigs) + '}')
 
 
-def batches(years: list[int] | None = None, tag: str | None = None) -> None:
+def batches(years: list[int] | None = None, tag: str | None = None, full: bool = False, per: int = 6) -> None:
     BATCH.mkdir(parents=True, exist_ok=True)
-    items = [json.loads(x) for x in open(ITEMS)]
-    if tag == 'round2':
+    items = [json.loads(x) for x in open(ITEMS_FULL if full else ITEMS)]
+    if full:
+        tag = tag or 'full'
+    elif tag == 'round2':
         items = [it for it in items if it.get('round') == 2]
     elif years:
         items = [it for it in items if it['year'] in years]
     tag = tag or ('-'.join(map(str, years)) if years else 'all')
-    for i in range(0, len(items), 6):
-        (BATCH / f'batch_{tag}_{i // 6 + 1:02d}.txt').write_text(
-            '\n\n#####\n\n'.join(prompt(it) for it in items[i:i + 6]))
-    print(f'wrote {(len(items) + 5) // 6} batches to {BATCH}')
+    for i in range(0, len(items), per):
+        (BATCH / f'batch_{tag}_{i // per + 1:02d}.txt').write_text(
+            '\n\n#####\n\n'.join(prompt(it) for it in items[i:i + per]))
+    print(f'wrote {(len(items) + per - 1) // per} batches to {BATCH}')
+
+
+def labels(responses: str, name: str) -> None:
+    """Turn one annotator's JSONL responses into its label CSV."""
+    rows = [json.loads(x) for x in open(ra.RAW / responses) if x.strip()]
+    cols = ['item_id'] + list(ra.SIGNALS)
+    df = pd.DataFrame(rows).reindex(columns=cols).sort_values('item_id')
+    if df.item_id.duplicated().any():
+        sys.exit('duplicate item_id in ' + responses)
+    df.to_csv(VAL_DIR / f'reproducibility_labels_{name}.csv', index=False)
+    print(f'wrote {len(df)} labels for {name}')
 
 
 def score(labels: list[str] | None = None, out: str | None = None) -> None:
@@ -212,7 +261,11 @@ def score(labels: list[str] | None = None, out: str | None = None) -> None:
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument('command', choices=['sample', 'batches', 'score'])
+    ap.add_argument('command', choices=['sample', 'items', 'batches', 'labels', 'score'])
+    ap.add_argument('--full', action='store_true')
+    ap.add_argument('--per', type=int, default=6)
+    ap.add_argument('--responses', default='')
+    ap.add_argument('--name', default='')
     ap.add_argument('--years', default='')
     ap.add_argument('--round2', action='store_true')
     ap.add_argument('--tag', default=None)
@@ -225,5 +278,9 @@ if __name__ == '__main__':
               a.out or None)
     elif a.command == 'sample':
         sample(yrs, round2=a.round2)
+    elif a.command == 'items':
+        rebuild_items(full=a.full)
+    elif a.command == 'labels':
+        labels(a.responses, a.name)
     else:
-        batches(yrs, tag=a.tag)
+        batches(yrs, tag=a.tag, full=a.full, per=a.per)
